@@ -1,138 +1,139 @@
-// Pega o elemento com id "catalogo" do HTML (onde os produtos serão mostrados)
+// Aqui a gente pega (busca) os elementos do HTML pra usar no JavaScript
+
 const catalogoProduto = document.querySelector('#catalogo');
+// Pega a div onde os produtos vão aparecer (id="catalogo")
 
-// Pega o formulário de adicionar produtos
 const formProduto = document.getElementById('form-produto');
+// Pega o formulário onde a gente adiciona produtos
 
-// Pega o campo onde o usuário digita o título do produto
 const inputTitulo = document.getElementById('input-titulo');
+// Campo de texto onde digita o nome do produto
 
-// Pega o campo onde o usuário digita o preço do produto
 const inputPreco = document.getElementById('input-preco');
+// Campo de número onde digita o preço do produto
 
-
-// Cria uma lista vazia para guardar os produtos
 let listaDeProdutos = [];
+// Cria uma lista (um array) vazia pra guardar todos os produtos
 
 
-// Função que cria um “card” (caixinha visual) com as informações de um produto
+// -------- FUNÇÃO QUE CRIA UM CARD (um bloquinho visual) PRA CADA PRODUTO --------
 function criarCardProduto(produto) {
-    // Cria uma div para o card
-    const card = document.createElement('div');
-    card.className = 'card-produto'; // adiciona uma classe para poder estilizar no CSS
-
-    // Cria uma imagem do produto
+    // Cria um "article" (um bloco) pra mostrar o produto
+    const card = document.createElement('article');
+    card.className = 'card-produto'; // Dá uma classe pra estilizar no CSS
+    
+    // Cria a imagem do produto
     const imagem = document.createElement('img');
-    // Usa a imagem do produto, ou uma imagem aleatória se não tiver
-    imagem.src = produto.image || 'https://picsum.photos/200/300';
-    // Texto alternativo caso a imagem não carregue
-    imagem.alt = produto.title;
-
-    // Cria um título (nome do produto)
-    const titulo = document.createElement('h2');
-    titulo.textContent = produto.title;
-
-    // Cria um parágrafo para o preço do produto
+    imagem.src = produto.image || 'https://picsum.photos/200/300'; 
+    // Se o produto não tiver imagem, usa uma imagem aleatória
+    imagem.alt = produto.title; // Texto alternativo da imagem
+    
+    // Cria o título do produto
+    const titulo = document.createElement('h3');
+    titulo.textContent = produto.title; // Escreve o nome do produto
+    
+    // Cria o preço do produto
     const preco = document.createElement('p');
-    // Mostra o preço no formato “R$ 00,00”
-    preco.textContent = `R$ ${Number(produto.price).toFixed(2)}`;
-
-    // Adiciona (coloca dentro da div) a imagem, o título e o preço
+    preco.textContent = `R$ ${Number(produto.price).toFixed(2)}`; 
+    // Mostra o preço com duas casas decimais, tipo R$ 10.00
+    
+    // Junta tudo dentro do card
     card.appendChild(imagem);
     card.appendChild(titulo);
     card.appendChild(preco);
-
-    // Retorna o card completo
+    
+    // Retorna o card pronto
     return card;
 }
 
 
-// Função que mostra os produtos na tela
+// -------- FUNÇÃO QUE MOSTRA TODOS OS PRODUTOS NA TELA --------
 function renderizarProdutos() {
-    catalogoProduto.innerHTML = ''; // limpa o conteúdo do catálogo antes de mostrar os novos
-
-    // Para cada produto na lista, cria um card e adiciona ao catálogo
+    catalogoProduto.innerHTML = ''; // Limpa a tela antes de mostrar de novo
     listaDeProdutos.forEach(produto => {
+        // Pra cada produto da lista, cria um card
         const card = criarCardProduto(produto);
+        // E coloca esse card dentro do catálogo (na tela)
         catalogoProduto.appendChild(card);
-    });
+    }); 
 }
 
 
-// Função que salva os produtos no navegador (localStorage)
+// -------- FUNÇÃO QUE SALVA OS PRODUTOS NO NAVEGADOR (localStorage) --------
 function salvarProdutosNoStorage() {
-    // Transforma a lista em texto e salva com o nome “produtos”
+    // localStorage é tipo uma "caixinha" que guarda dados no navegador
+    // Aqui a gente transforma a lista em texto (JSON) e salva
     localStorage.setItem('produtos', JSON.stringify(listaDeProdutos));
 }
 
 
-// Função que busca produtos prontos da internet (API)
+// -------- FUNÇÃO QUE PEGA PRODUTOS PRONTOS DE UMA API (site falso de exemplo) --------
 function buscarProdutosDaApi() {
-    // Faz uma requisição para pegar produtos de um site externo
-    fetch('https://fakestoreapi.com/products')
-    .then(response => response.json()) // transforma a resposta em formato JSON (objeto)
+    fetch('https://fakestoreapi.com/products') 
+    // fetch = faz uma requisição (pede os dados) pra esse link
+    
+    .then(response => response.json()) 
+    // Quando o site responder, transforma os dados pra formato JSON (legível)
+    
     .then(produtos => {
-        // Guarda os produtos recebidos na lista
+        // Aqui ele pega os produtos recebidos e guarda na lista
         listaDeProdutos = produtos;
-
         // Mostra os produtos na tela
         renderizarProdutos();
-
-        // E salva no localStorage
+        // E salva no navegador
         salvarProdutosNoStorage();
     })
-    .catch(erro => console.error('Erro ao buscar os produtos:', erro)); // mostra erro se falhar
+    .catch(erro => console.error('Erro ao buscar os produtos:', erro));
+    // Se der erro, mostra no console
 }
 
 
-// Quando o formulário for enviado (clicar no botão “Adicionar Produto”)
-formProduto.addEventListener('submit', function(event) {
-    // Impede o comportamento padrão do formulário (recarregar a página)
-    event.preventDefault();
+// -------- QUANDO O USUÁRIO CLICA EM "ADICIONAR PRODUTO" --------
+formProduto.addEventListener('submit', function(event){
+    event.preventDefault(); 
+    // Isso impede que o site recarregue quando o formulário é enviado
 
-    // Pega o texto digitado e remove espaços extras
-    const tituloDigitado = inputTitulo.value.trim();
-    // Pega o valor digitado no campo de preço
-    const precoDigitado = inputPreco.value;
+    const tituloDigitado = inputTitulo.value.trim(); 
+    // Pega o texto do campo título (e tira espaços extras)
 
-    // Verifica se os dois campos estão preenchidos
-    if (tituloDigitado && precoDigitado) {
-        // Cria um novo objeto de produto com as informações digitadas
+    const precoDigitado = inputPreco.value; 
+    // Pega o valor do campo preço
+
+    // Se os dois campos estiverem preenchidos...
+    if(tituloDigitado && precoDigitado){
+        // Cria um novo produto com id, título e preço
         const novoProduto = {
-            id: Date.now(), // cria um id único com base na hora atual
-            title: tituloDigitado, // nome do produto
-            price: precoDigitado,  // preço
-            image: ''              // sem imagem por enquanto
+            id: Date.now(), // Gera um número único baseado no horário atual
+            title: tituloDigitado,
+            price: precoDigitado,
+            image: '' // Por enquanto, sem imagem
         };
 
         // Adiciona o novo produto na lista
         listaDeProdutos.push(novoProduto);
-
-        // Atualiza o catálogo na tela
+        // Mostra o produto novo na tela
         renderizarProdutos();
-
-        // Salva a lista atualizada no localStorage
+        // Salva a lista atualizada no navegador
         salvarProdutosNoStorage();
-
-        // Limpa os campos do formulário
+        // Limpa os campos do formulário pra ficar pronto pro próximo
         inputTitulo.value = '';
         inputPreco.value = '';
     }
 });
 
 
-// Quando a página for carregada
-window.onload = function() { 
-    // Verifica se existem produtos salvos no navegador
+// -------- QUANDO O SITE É ABERTO OU RECARREGADO --------
+window.onload = function() {
+    // Tenta pegar os produtos salvos no navegador
     const produtosSalvos = localStorage.getItem('produtos');
 
     if (produtosSalvos) {
-        // Se existirem, transforma o texto em lista novamente
+        // Se tiver produtos guardados, transforma de volta em lista (JSON → objeto)
         listaDeProdutos = JSON.parse(produtosSalvos);
-        // E mostra esses produtos na tela
+        // Mostra esses produtos na tela
         renderizarProdutos();
     } else {
-        // Se não houver nada salvo, busca os produtos da API
+        // Se não tiver nada salvo, busca os produtos da API
         buscarProdutosDaApi();
     }
 }

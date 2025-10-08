@@ -1,46 +1,74 @@
 <!DOCTYPE html> 
-<!-- Essa linha indica que o documento é um arquivo HTML5, a versão mais recente do HTML. -->
+<!-- Isso aqui diz pro navegador que o documento é um HTML5. É tipo avisar: "Ei, isso é um site moderno!" -->
 
 <html>
     <head>
+        <!-- A tag <head> guarda informações que o usuário não vê diretamente na tela -->
+
         <title>Minha loja online</title>
-        <!-- O <title> define o nome que aparece na aba do navegador. -->
+        <!-- Esse é o título que aparece lá na aba do navegador -->
+
+        <link rel="stylesheet" href="style.css" />
+        <!-- Aqui a gente liga (linka) o arquivo de estilo CSS chamado "style.css" 
+             que serve pra deixar o site bonito (cores, tamanhos, espaçamento etc.) -->
     </head>
 
     <body>
-        <!-- Tudo que aparecer visivelmente na página vai dentro da tag <body>. -->
+        <!-- Tudo o que estiver dentro do <body> é o que aparece na tela do site -->
 
-        <div class="form-container">
-            <!-- A tag <div> é usada para criar uma seção ou "caixinha" na página. 
-                 Aqui ela serve para agrupar o formulário. -->
+        <header>
+            <!-- <header> é o cabeçalho, geralmente usado pro título ou menu -->
+            <h1>Minha loja online</h1>
+            <!-- <h1> é o título principal, tipo o nome do site -->
+        </header>
 
-            <h2>Adicionar novo produto</h2>
-            <!-- <h2> é um título, geralmente menor que o <h1>. -->
+        <main>
+            <!-- <main> é o conteúdo principal da página, o "corpo" do site -->
 
-            <form id="form-produto">
-                <!-- A tag <form> é um formulário, onde o usuário pode digitar e enviar informações. 
-                     O "id" serve para identificar esse formulário no JavaScript. -->
+            <section id="form-produto-container" class="form-container">
+                <!-- <section> é uma parte do conteúdo. Aqui é a área do formulário pra adicionar produtos.
+                     Tem um id (nome único usado pelo JavaScript) e uma class (usada pelo CSS pra estilizar) -->
 
-                <input type="text" id="input-titulo" placeholder="Titulo do produto" required />
-                <!-- Campo de texto para o usuário digitar o nome do produto.
-                     "placeholder" é o texto que aparece dentro da caixa antes de digitar.
-                     "required" significa que o campo é obrigatório. -->
+                <h2>Adicionar novo produto</h2>
+                <!-- <h2> é um subtítulo. Esse mostra o nome da seção -->
 
-                <input type="number" id="input-preco" placeholder="Preço" required />
-                <!-- Campo para digitar o preço. O tipo "number" permite só números. -->
+                <form id="form-produto">
+                    <!-- <form> é o formulário, onde o usuário vai digitar os dados -->
 
-                <button type="submit">Adicionar Produto</button>
-                <!-- Botão para enviar o formulário. Quando clicado, ele executa uma ação definida no JavaScript. -->
-            </form>
-        </div>
+                    <input type="text" id="input-titulo" placeholder="Titulo do produto" required />
+                    <!-- Campo pra digitar o nome do produto.
+                         type="text" diz que é texto,
+                         placeholder mostra um texto de dica dentro da caixa,
+                         required quer dizer que não pode deixar vazio. -->
 
-        <div id="catalogo"></div>
-        <!-- Outra <div> que servirá para mostrar a lista de produtos cadastrados.
-             O JavaScript provavelmente vai preencher esse espaço com os produtos adicionados. -->
+                    <input type="number" id="input-preco" placeholder="Preço" required />
+                    <!-- Campo pra digitar o preço do produto (só números) -->
+
+                    <button type="submit">Adicionar Produto</button>
+                    <!-- Botão pra enviar o formulário (vai adicionar o produto) -->
+                </form>
+            </section>
+
+            <section id="catalogo-container" class="catalogo-container">
+                <!-- Essa parte mostra os produtos que foram adicionados -->
+
+                <h2>Produtos</h2>
+                <!-- Subtítulo da seção onde vai aparecer a lista de produtos -->
+
+                <div id="catalogo"></div>
+                <!-- Aqui dentro, o JavaScript vai colocar os produtos automaticamente.
+                     Por enquanto está vazio, mas o script vai preencher isso. -->
+            </section> 
+        </main>
+
+        <footer>
+            <!-- <footer> é o rodapé da página, a parte de baixo -->
+            <p>&copy; 2025. Loja da turma 1433</p>
+            <!-- © é o símbolo de copyright. É tipo "todos os direitos reservados". -->
+        </footer>        
     </body>
 
     <script src="script.js"></script>
-    <!-- Aqui o arquivo JavaScript é ligado ao HTML. 
-         O script.js vai conter o código que faz o formulário funcionar de verdade 
-         (como adicionar os produtos e exibi-los no catálogo). -->
+    <!-- Aqui o site está chamando o arquivo JavaScript (script.js),
+         que vai fazer o site "funcionar" (adicionar produtos, atualizar a lista etc.) -->
 </html>

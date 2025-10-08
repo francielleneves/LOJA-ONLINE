@@ -1,0 +1,86 @@
+body {
+    font-family: sans-serif;   /* Deixa a letra simples e sem "firulas" */
+    margin: 0;                 /* Tira o espaço padrão das bordas da página */
+    padding: 20px;             /* Adiciona um espacinho interno de 20px */
+    background-color: #f4f4f4; /* Cor de fundo cinza clarinho */
+}
+
+h1, h2, h3 {
+    text-align: center; /* Centraliza os títulos no meio da tela */
+    color: #333333;     /* Cor do texto: cinza escuro */
+}
+
+.form-container {
+    background-color: #FFFFFF;              /* Fundo branco da área do formulário */
+    padding: 20px;                          /* Espaço interno de 20px */
+    border-radius: 8px;                     /* Bordas arredondadas */
+    margin-bottom: 30px;                    /* Espaço abaixo do formulário */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);  /* Sombrinha leve pra destacar o bloco */
+}
+
+form {
+    display: flex;            /* Coloca os campos e o botão lado a lado */
+    gap: 10px;                /* Espaço de 10px entre cada elemento */
+    justify-content: center;  /* Centraliza o formulário no meio da tela */
+}
+
+input {
+    padding: 10px;               /* Espaço interno pra o texto não ficar colado nas bordas */
+    border:1px solid #ccc;       /* Borda fininha e cinza */
+    border-radius: 4px;          /* Deixa os cantos levemente arredondados */
+}
+
+button {
+    padding: 10px 20px;          /* Espaço interno — 10px em cima/baixo, 20px nos lados */
+    background-color: #007BFF;   /* Cor azul do botão */
+    color: white;                /* Texto do botão em branco */
+    border: none;                /* Remove borda padrão do botão */
+    border-radius: 4px;          /* Cantinhos arredondados */
+    cursor: pointer;             /* Mostra o “dedinho” quando passa o mouse (clicável) */
+}
+
+button:hover {
+    background-color: #0056B3; /* Quando passa o mouse, muda pra azul mais escuro */
+}
+
+#catalogo {
+    display: grid; /* Organiza os produtos em formato de grade (vários cards lado a lado) */
+
+    /*
+    Cria colunas automáticas que se ajustam ao tamanho da tela.
+    Cada coluna tenta ter no mínimo 320px, e o restante do espaço é dividido igualmente.
+    */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+
+    gap: 20px;      /* Espaço de 20px entre os cards */
+    padding: 20px;  /* Espaço interno ao redor do catálogo */
+}
+
+.card-produto {
+    background-color: #FFFFFF;     /* Fundo branco do card */
+    border: 1px solid #DDDDDD;     /* Borda fininha e cinza clara */
+    border-radius: 8px;            /* Bordas arredondadas */
+    padding: 15px;                 /* Espaço interno dentro do card */
+    text-align: center;            /* Centraliza tudo dentro do card */
+    display: flex;                 /* Usa flexbox pra organizar os elementos */
+    flex-direction: column;        /* Coloca os elementos (imagem, título, preço) um embaixo do outro */
+    justify-content: space-between;/* Deixa o conteúdo bem distribuído dentro do card */
+}
+
+.card-produto img {
+    max-width: 100%;     /* A imagem nunca fica maior que o card */
+    height: 200px;       /* Altura fixa de 200px */
+    object-fit: contain; /* Ajusta a imagem sem cortar nem distorcer */
+    margin-bottom: 15px; /* Espaço abaixo da imagem */
+}
+
+.card-produto h3 {
+    font-size: 1.1em; /* Tamanho um pouco maior que o texto normal */
+    margin: 10px 0;   /* Espaço em cima e embaixo do título */
+}
+
+.card-produto p {
+    color: #007BFF;     /* Cor azul pro preço */
+    font-weight: bold;  /* Deixa o preço em negrito */
+    font-size: 1.25em;  /* Aumenta o tamanho da fonte do preço */
+}
