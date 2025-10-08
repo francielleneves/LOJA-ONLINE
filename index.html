@@ -1,74 +1,84 @@
 <!DOCTYPE html> 
-<!-- Isso aqui diz pro navegador que o documento é um HTML5. É tipo avisar: "Ei, isso é um site moderno!" -->
+<!-- Essa linha diz para o navegador que o documento é um arquivo HTML5 -->
 
 <html>
     <head>
-        <!-- A tag <head> guarda informações que o usuário não vê diretamente na tela -->
+        <!-- A parte <head> serve para colocar informações que não aparecem na tela, 
+             como o título da aba, links de estilo e configurações da página -->
 
         <title>Minha loja online</title>
-        <!-- Esse é o título que aparece lá na aba do navegador -->
+        <!-- Esse é o título que aparece na aba do navegador -->
 
+        <!-- Aqui estamos puxando o Bootstrap (uma biblioteca pronta de estilos)
+             que deixa o site mais bonito sem precisar escrever muito CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+        <!-- Aqui ligamos o nosso arquivo CSS personalizado -->
         <link rel="stylesheet" href="style.css" />
-        <!-- Aqui a gente liga (linka) o arquivo de estilo CSS chamado "style.css" 
-             que serve pra deixar o site bonito (cores, tamanhos, espaçamento etc.) -->
     </head>
 
     <body>
-        <!-- Tudo o que estiver dentro do <body> é o que aparece na tela do site -->
+        <!-- Tudo o que aparece na tela vai dentro do <body> -->
 
-        <header>
-            <!-- <header> é o cabeçalho, geralmente usado pro título ou menu -->
+        <!-- Cabeçalho do site -->
+        <header class="text-center py-4">
+            <!-- text-center = centraliza o texto / py-4 = adiciona espaçamento vertical -->
             <h1>Minha loja online</h1>
-            <!-- <h1> é o título principal, tipo o nome do site -->
         </header>
 
-        <main>
-            <!-- <main> é o conteúdo principal da página, o "corpo" do site -->
+        <!-- Parte principal do site -->
+        <main class="container">
+            <!-- container = classe do Bootstrap que centraliza e limita o conteúdo na tela -->
 
-            <section id="form-produto-container" class="form-container">
-                <!-- <section> é uma parte do conteúdo. Aqui é a área do formulário pra adicionar produtos.
-                     Tem um id (nome único usado pelo JavaScript) e uma class (usada pelo CSS pra estilizar) -->
+            <!-- Seção do formulário para adicionar novos produtos -->
+            <section id="form-produto-container" class="card shadow-sm mb-4">
+                <!-- card = caixinha de conteúdo estilizada pelo Bootstrap
+                     shadow-sm = sombra leve / mb-4 = margem inferior -->
+                <div class="card-body">
+                    <!-- Parte interna do card -->
+                    <h2 class="card-title text-center mb-4">Adicionar novo produto</h2>
 
-                <h2>Adicionar novo produto</h2>
-                <!-- <h2> é um subtítulo. Esse mostra o nome da seção -->
+                    <!-- Formulário onde o usuário digita o nome e preço do produto -->
+                    <form id="form-produto" class="d-flex justify-content-center gap-3">
+                        <!-- d-flex = deixa os itens lado a lado / justify-content-center = centraliza
+                             gap-3 = espaço entre os itens -->
+                        <input type="text" class="form-control" id="input-titulo" placeholder="Titulo do produto" required />
+                        <!-- Campo de texto para digitar o nome do produto -->
+                        
+                        <input type="number" class="form-control" id="input-preco" placeholder="Preço" required />
+                        <!-- Campo numérico para digitar o preço -->
 
-                <form id="form-produto">
-                    <!-- <form> é o formulário, onde o usuário vai digitar os dados -->
-
-                    <input type="text" id="input-titulo" placeholder="Titulo do produto" required />
-                    <!-- Campo pra digitar o nome do produto.
-                         type="text" diz que é texto,
-                         placeholder mostra um texto de dica dentro da caixa,
-                         required quer dizer que não pode deixar vazio. -->
-
-                    <input type="number" id="input-preco" placeholder="Preço" required />
-                    <!-- Campo pra digitar o preço do produto (só números) -->
-
-                    <button type="submit">Adicionar Produto</button>
-                    <!-- Botão pra enviar o formulário (vai adicionar o produto) -->
-                </form>
+                        <button type="submit" class="btn btn-primary">Adicionar Produto</button>
+                        <!-- Botão para enviar o formulário -->
+                    </form>
+                </div>
             </section>
 
-            <section id="catalogo-container" class="catalogo-container">
-                <!-- Essa parte mostra os produtos que foram adicionados -->
-
-                <h2>Produtos</h2>
-                <!-- Subtítulo da seção onde vai aparecer a lista de produtos -->
-
-                <div id="catalogo"></div>
-                <!-- Aqui dentro, o JavaScript vai colocar os produtos automaticamente.
-                     Por enquanto está vazio, mas o script vai preencher isso. -->
+            <!-- Seção onde os produtos serão mostrados -->
+            <section id="catalogo-container" class="mb-4">
+                <h2 class="text-center mb-4">Produtos</h2>
+                <!-- Aqui dentro vão aparecer os produtos cadastrados -->
+                <div id="catalogo" class="d-flex flex-wrap justify-content-center gap-3"></div>
+                <!-- d-flex = coloca os cards lado a lado 
+                     flex-wrap = faz quebrar linha se não couber
+                     justify-content-center = centraliza 
+                     gap-3 = espaço entre os produtos -->
             </section> 
+
         </main>
 
-        <footer>
-            <!-- <footer> é o rodapé da página, a parte de baixo -->
+        <!-- Rodapé do site -->
+        <footer class="text-center py-3 mt-5">
+            <!-- py-3 = espaço vertical / mt-5 = margem no topo -->
             <p>&copy; 2025. Loja da turma 1433</p>
-            <!-- © é o símbolo de copyright. É tipo "todos os direitos reservados". -->
+            <!-- &copy; é o símbolo de © -->
         </footer>        
     </body>
 
+    <!-- Scripts que dão "vida" à página (parte funcional com JavaScript) -->
+    <!-- Primeiro, o JS do Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <!-- Depois, o nosso arquivo script.js, que faz o site funcionar (ex: adicionar produtos) -->
     <script src="script.js"></script>
-    <!-- Aqui o site está chamando o arquivo JavaScript (script.js),
-         que vai fazer o site "funcionar" (adicionar produtos, atualizar a lista etc.) -->
 </html>
