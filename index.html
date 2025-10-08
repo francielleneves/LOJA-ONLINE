@@ -1,0 +1,46 @@
+<!DOCTYPE html> 
+<!-- Essa linha indica que o documento é um arquivo HTML5, a versão mais recente do HTML. -->
+
+<html>
+    <head>
+        <title>Minha loja online</title>
+        <!-- O <title> define o nome que aparece na aba do navegador. -->
+    </head>
+
+    <body>
+        <!-- Tudo que aparecer visivelmente na página vai dentro da tag <body>. -->
+
+        <div class="form-container">
+            <!-- A tag <div> é usada para criar uma seção ou "caixinha" na página. 
+                 Aqui ela serve para agrupar o formulário. -->
+
+            <h2>Adicionar novo produto</h2>
+            <!-- <h2> é um título, geralmente menor que o <h1>. -->
+
+            <form id="form-produto">
+                <!-- A tag <form> é um formulário, onde o usuário pode digitar e enviar informações. 
+                     O "id" serve para identificar esse formulário no JavaScript. -->
+
+                <input type="text" id="input-titulo" placeholder="Titulo do produto" required />
+                <!-- Campo de texto para o usuário digitar o nome do produto.
+                     "placeholder" é o texto que aparece dentro da caixa antes de digitar.
+                     "required" significa que o campo é obrigatório. -->
+
+                <input type="number" id="input-preco" placeholder="Preço" required />
+                <!-- Campo para digitar o preço. O tipo "number" permite só números. -->
+
+                <button type="submit">Adicionar Produto</button>
+                <!-- Botão para enviar o formulário. Quando clicado, ele executa uma ação definida no JavaScript. -->
+            </form>
+        </div>
+
+        <div id="catalogo"></div>
+        <!-- Outra <div> que servirá para mostrar a lista de produtos cadastrados.
+             O JavaScript provavelmente vai preencher esse espaço com os produtos adicionados. -->
+    </body>
+
+    <script src="script.js"></script>
+    <!-- Aqui o arquivo JavaScript é ligado ao HTML. 
+         O script.js vai conter o código que faz o formulário funcionar de verdade 
+         (como adicionar os produtos e exibi-los no catálogo). -->
+</html>
