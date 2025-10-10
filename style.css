@@ -1,49 +1,79 @@
-/* Estilo para os campos de entrada (inputs) dentro do formulário com id "form-produto" */
+/* 
+   Aqui estamos dizendo que todos os <input> que estão dentro do formulário com id "form-produto"
+   terão no máximo 300px de largura.
+   Isso evita que o campo fique gigante em telas grandes.
+*/
 #form-produto input {
-    max-width: 300px; /* Limita a largura máxima dos campos para 300px, pra não ficarem gigantes */
+    max-width: 300px;
 }
 
-/* Estilo geral dos cards de produto (as caixinhas que mostram cada item) */
+/* 
+   Esta classe ".card-produto" é usada para estilizar cada produto do catálogo.
+   - Define fundo branco
+   - Coloca uma borda cinza clara
+   - Arredonda os cantos (border-radius)
+   - Adiciona espaço interno (padding)
+   - Centraliza o texto
+   - Usa flexbox para organizar o conteúdo verticalmente (flex-direction: column)
+   - "justify-content: space-between" faz os elementos internos ficarem bem distribuídos
+*/
 .card-produto {
-    background-color: #FFFFFF; /* Fundo branco dentro do card */
-    border: 1px solid #DDDDDD; /* Borda cinza clara em volta do card */
-    border-radius: 8px; /* Deixa os cantos arredondados */
-    padding: 15px; /* Espaçamento interno pra não grudar o conteúdo nas bordas */
-    text-align: center; /* Centraliza o texto e os elementos dentro do card */
-    display: flex; /* Usa o modelo flexbox pra organizar os elementos */
-    flex-direction: column; /* Coloca os elementos um embaixo do outro (coluna) */
-    justify-content: space-between; /* Deixa um espaço entre os elementos internos */
+    background-color: #FFFFFF;
+    border: 1px solid #DDDDDD;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
-/* Estilo da imagem dentro do card de produto */
+/* 
+   Aqui estilizamos as imagens dentro de cada card de produto:
+   - "max-width: 100%" faz a imagem nunca ultrapassar o tamanho do card
+   - "height: 200px" define uma altura fixa
+   - "object-fit: contain" faz a imagem caber no espaço sem cortar partes dela
+   - "margin-bottom: 15px" cria um espacinho abaixo da imagem
+*/
 .card-produto img {
-    max-width: 100%; /* Faz a imagem nunca ultrapassar a largura do card */
-    height: 200px; /* Define uma altura fixa pras imagens */
-    object-fit: contain; /* Faz a imagem se ajustar sem cortar nem distorcer */
-    margin-bottom: 15px; /* Dá um espacinho embaixo da imagem */
+    max-width: 100%;
+    height: 200px;
+    object-fit: contain;
+    margin-bottom: 15px;
 }
 
-/* Estilo do título (nome do produto) dentro do card */
+/* 
+   Estilo para o nome do produto (o título <h3> dentro do card):
+   - Fonte um pouquinho maior (1.1em)
+   - Espaçamento em cima e embaixo
+   - "flex-grow: 1" faz o título crescer para ocupar o espaço disponível,
+     ajudando o card a ter um tamanho mais uniforme.
+*/
 .card-produto h3 {
-    font-size: 1.1em; /* Deixa o texto um pouco maior que o normal */
-    margin: 10px 0; /* Espaçamento em cima e embaixo do título */
-    flex-grow: 1; /* Faz o título ocupar o espaço disponível dentro do card */
+    font-size: 1.1em;
+    margin: 10px 0;
+    flex-grow: 1;
 }
 
-/* Estilo do preço do produto */
+/* 
+   Estilo para o preço do produto (geralmente um <p>):
+   - Cor azul (#007BFF)
+   - Texto em negrito (font-weight: bold)
+   - Tamanho um pouco maior (1.25em)
+*/
 .card-produto p {
-    color: #007BFF; /* Azul padrão do Bootstrap (bonito e chamativo) */
-    font-weight: bold; /* Deixa o texto em negrito */
-    font-size: 1.25em; /* Aumenta o tamanho da fonte um pouquinho */
+    color: #007BFF;
+    font-weight: bold;
+    font-size: 1.25em;
 }
 
-/* Estilo adicional pro card (repetido, mas com função diferente) */
+/* 
+   Essa segunda definição de ".card-produto" controla o tamanho e comportamento do card no layout:
+   - "flex: 0 1 calc(25% - 1rem)" faz cada card ocupar aproximadamente 25% da largura do container
+     (ou seja, 4 cards por linha), com um pequeno espaço entre eles.
+   - "box-sizing: border-box" garante que o padding e a borda sejam incluídos dentro da largura total do card.
+*/
 .card-produto {
-    flex: 0 1 calc(25% - 1rem); 
-    /* Faz o card ocupar 25% da largura da linha (4 cards por linha)
-       e deixa um espacinho (1rem) entre eles */
-
-    box-sizing: border-box; 
-    /* Faz o CSS contar a borda e o padding dentro do tamanho total do card.
-       Assim o card não fica maior do que o planejado */
+    flex: 0 1 calc(25% - 1rem);
+    box-sizing: border-box;
 }

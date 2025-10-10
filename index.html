@@ -1,84 +1,109 @@
-<!DOCTYPE html> 
-<!-- Essa linha diz para o navegador que o documento é um arquivo HTML5 -->
+<!DOCTYPE html>
+<!-- Informa ao navegador que o documento é HTML5 -->
 
 <html>
     <head>
-        <!-- A parte <head> serve para colocar informações que não aparecem na tela, 
-             como o título da aba, links de estilo e configurações da página -->
-
+        <!-- Cabeçalho do site (não aparece visualmente) -->
         <title>Minha loja online</title>
-        <!-- Esse é o título que aparece na aba do navegador -->
+        <!-- Define o título que aparece na aba do navegador -->
 
-        <!-- Aqui estamos puxando o Bootstrap (uma biblioteca pronta de estilos)
-             que deixa o site mais bonito sem precisar escrever muito CSS -->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <!-- Importa o CSS do Bootstrap (biblioteca para deixar o site bonito e responsivo) -->
+        <link 
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+            rel="stylesheet" 
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
+            crossorigin="anonymous"
+        >
 
-        <!-- Aqui ligamos o nosso arquivo CSS personalizado -->
+        <!-- Importa o arquivo de estilo próprio (personalizações) -->
         <link rel="stylesheet" href="style.css" />
     </head>
 
     <body>
-        <!-- Tudo o que aparece na tela vai dentro do <body> -->
+        <!-- Corpo da página, onde vai aparecer o conteúdo visível -->
 
-        <!-- Cabeçalho do site -->
+        <!-- Cabeçalho principal da página -->
         <header class="text-center py-4">
-            <!-- text-center = centraliza o texto / py-4 = adiciona espaçamento vertical -->
+            <!-- text-center centraliza o texto; py-4 adiciona espaçamento vertical -->
             <h1>Minha loja online</h1>
         </header>
 
         <!-- Parte principal do site -->
         <main class="container">
-            <!-- container = classe do Bootstrap que centraliza e limita o conteúdo na tela -->
+            <!-- "container" do Bootstrap ajuda a alinhar e dar margens ao conteúdo -->
 
-            <!-- Seção do formulário para adicionar novos produtos -->
+            <!-- Seção do formulário de produtos -->
             <section id="form-produto-container" class="card shadow-sm mb-4">
-                <!-- card = caixinha de conteúdo estilizada pelo Bootstrap
-                     shadow-sm = sombra leve / mb-4 = margem inferior -->
+                <!-- card: cria um bloco com aparência de cartão -->
+                <!-- shadow-sm: adiciona uma leve sombra -->
+                <!-- mb-4: margem inferior -->
+
                 <div class="card-body">
-                    <!-- Parte interna do card -->
+                    <!-- card-body: área interna do cartão -->
                     <h2 class="card-title text-center mb-4">Adicionar novo produto</h2>
 
-                    <!-- Formulário onde o usuário digita o nome e preço do produto -->
+                    <!-- Formulário para adicionar produtos -->
                     <form id="form-produto" class="d-flex justify-content-center gap-3">
-                        <!-- d-flex = deixa os itens lado a lado / justify-content-center = centraliza
-                             gap-3 = espaço entre os itens -->
-                        <input type="text" class="form-control" id="input-titulo" placeholder="Titulo do produto" required />
-                        <!-- Campo de texto para digitar o nome do produto -->
-                        
-                        <input type="number" class="form-control" id="input-preco" placeholder="Preço" required />
-                        <!-- Campo numérico para digitar o preço -->
+                        <!-- d-flex: organiza os elementos lado a lado -->
+                        <!-- justify-content-center: centraliza -->
+                        <!-- gap-3: espaço entre os elementos -->
 
-                        <button type="submit" class="btn btn-primary">Adicionar Produto</button>
+                        <!-- Campo para digitar o título do produto -->
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="input-titulo" 
+                            placeholder="Titulo do produto" 
+                            required
+                        />
+
+                        <!-- Campo para digitar o preço do produto -->
+                        <input 
+                            type="number" 
+                            class="form-control" 
+                            id="input-preco" 
+                            placeholder="Preço" 
+                            required
+                        />
+
                         <!-- Botão para enviar o formulário -->
+                        <button type="submit" class="btn btn-primary">
+                            Adicionar Produto
+                        </button>
                     </form>
                 </div>
             </section>
 
-            <!-- Seção onde os produtos serão mostrados -->
+            <!-- Seção do produto em destaque -->
+            <section id="destaque-container" class="mb-4">
+                <h2 class="text-center mb-4">Produto em Destaque</h2>
+                <!-- Área onde o produto em destaque vai aparecer -->
+                <div id="destaque" class="d-flex justify-content-center"></div>
+            </section>
+
+            <!-- Seção com o catálogo de produtos -->
             <section id="catalogo-container" class="mb-4">
                 <h2 class="text-center mb-4">Produtos</h2>
-                <!-- Aqui dentro vão aparecer os produtos cadastrados -->
+                <!-- Aqui o JavaScript vai inserir os produtos dinamicamente -->
                 <div id="catalogo" class="d-flex flex-wrap justify-content-center gap-3"></div>
-                <!-- d-flex = coloca os cards lado a lado 
-                     flex-wrap = faz quebrar linha se não couber
-                     justify-content-center = centraliza 
-                     gap-3 = espaço entre os produtos -->
+                <!-- flex-wrap: faz os itens quebrarem linha -->
             </section> 
-
         </main>
 
-        <!-- Rodapé do site -->
+        <!-- Rodapé da página -->
         <footer class="text-center py-3 mt-5">
-            <!-- py-3 = espaço vertical / mt-5 = margem no topo -->
             <p>&copy; 2025. Loja da turma 1433</p>
             <!-- &copy; é o símbolo de © -->
         </footer>        
     </body>
 
-    <!-- Scripts que dão "vida" à página (parte funcional com JavaScript) -->
-    <!-- Primeiro, o JS do Bootstrap -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <!-- Importa o JavaScript do Bootstrap (para menus, modais, etc.) -->
+    <script 
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
+        crossorigin="anonymous"
+    ></script>
 
-    <!-- Depois, o nosso arquivo script.js, que faz o site funcionar (ex: adicionar produtos) -->
+    <!-- Importa o script próprio da página -->
     <script src="script.js"></script>
 </html>
