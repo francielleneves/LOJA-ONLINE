@@ -1,0 +1,157 @@
+<!DOCTYPE html> 
+<!-- Diz pro navegador que isso é um documento HTML5 -->
+
+<html>
+    <head>
+        <!-- Cabeçalho da página: aqui ficam informações que o usuário não vê diretamente -->
+        <title>Página Administrativa</title> 
+        <!-- O nome que aparece na aba do navegador -->
+
+        <!-- Link do Bootstrap, que é um conjunto de estilos prontos pra deixar a página bonita -->
+        <link 
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+            rel="stylesheet" 
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
+            crossorigin="anonymous"
+        >
+    </head>
+
+    <body>
+        <!-- Corpo da página: tudo que aparece pro usuário -->
+        <div class="container mt-4">
+            <!-- "container" centraliza o conteúdo, "mt-4" adiciona margem no topo -->
+
+            <h1 class="mb-4">Página Administrativa</h1>
+            <!-- Título principal da página, com espaçamento inferior (mb-4 = margin-bottom 4) -->
+
+            <button id="add-product-btn" class="btn btn-primary mb-3">
+                Adicionar novo produto
+            </button>
+            <!-- Botão azul do Bootstrap que vai abrir o modal pra adicionar produto -->
+            <!-- Ele tem um ID pra ser identificado pelo JavaScript depois -->
+
+            <table class="table table-striped table-hover">
+                <!-- Tabela Bootstrap com linhas listradas e que mudam de cor quando o mouse passa em cima -->
+                
+                <thead class="table-dark">
+                    <!-- Cabeçalho da tabela com fundo escuro -->
+                    <tr>
+                        <!-- Cada <th> é uma coluna do cabeçalho -->
+                        <th>ID</th>
+                        <th>Título</th>
+                        <th>Preço</th>
+                        <th>Ações</th>
+                        <!-- Aqui vão botões tipo "editar" ou "deletar" -->
+                    </tr>
+                </thead>
+
+                <tbody id="products-table-body">
+                    <!-- Corpo da tabela -->
+                    <!-- Vai começar vazio, e os produtos vão ser adicionados aqui via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Abaixo temos o "modal" — é uma janelinha que aparece por cima da página -->
+        <div 
+            class="modal fade" 
+            id="product-modal" 
+            tabindex="-1" 
+            aria-labelledby="product-modal-label" 
+            aria-hidden="true"
+        >
+            <!-- "fade" faz o modal aparecer com animação -->
+            <!-- "id" serve pra identificar o modal e abrir ele com JavaScript -->
+            <!-- "tabindex=-1" permite que o modal perca o foco se o usuário clicar fora -->
+            <!-- "aria-..." serve pra acessibilidade (ajuda leitores de tela) -->
+
+            <div class="modal-dialog">
+                <!-- Define a caixinha do modal -->
+                <div class="modal-content">
+                    <!-- Aqui começa o conteúdo do modal -->
+                    
+                    <div class="modal-header">
+                        <!-- Cabeçalho do modal -->
+                        <h4 class="modal-title" id="product-modal-label">Adicionar produto</h4>
+                        <!-- Título do modal -->
+                        <button 
+                            type="button" 
+                            class="btn-close" 
+                            data-bs-dismiss="modal" 
+                            aria-label="Close"
+                        ></button>
+                        <!-- Botão "X" pra fechar o modal -->
+                    </div>
+
+                    <div class="modal-body">
+                        <!-- Parte do meio do modal, onde fica o formulário -->
+
+                        <form id="product-form">
+                            <!-- Formulário pra adicionar/editar produtos -->
+                            <!-- Tem um ID pra ser manipulado pelo JavaScript -->
+                            
+                            <div class="mb-3">
+                                <!-- Agrupa o campo do título -->
+                                <label for="product-title" class="form-label">Título</label>
+                                <!-- Rótulo do campo -->
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    id="product-title" 
+                                    required 
+                                />
+                                <!-- Campo de texto pra digitar o título do produto -->
+                            </div>
+
+                            <div class="mb-3">
+                                <!-- Campo pro preço -->
+                                <label for="product-price" class="form-label">Preço</label>
+                                <input 
+                                    type="number" 
+                                    class="form-control" 
+                                    id="product-price" 
+                                    required 
+                                />
+                                <!-- Campo de número pra digitar o preço -->
+                            </div>
+
+                            <div class="modal-footer">
+                                <!-- Parte de baixo do modal com botões -->
+                                <button 
+                                    type="button" 
+                                    class="btn btn-secondary" 
+                                    data-bs-dismiss="modal"
+                                >
+                                    Fechar
+                                </button>
+                                <!-- Fecha o modal sem salvar -->
+                                
+                                <button 
+                                    type="submit" 
+                                    class="btn btn-primary"
+                                >
+                                    Salvar
+                                </button>
+                                <!-- Envia o formulário -->
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+
+    <!-- Aqui ficam os scripts (códigos que fazem a página funcionar) -->
+    
+    <!-- Primeiro: o JavaScript do Bootstrap (precisa pra abrir/fechar o modal) -->
+    <script 
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
+        crossorigin="anonymous"
+    ></script>
+
+    <!-- Segundo: o arquivo admin.js, que é o seu próprio script -->
+    <!-- É nele que você vai programar as funções pra adicionar, listar e editar produtos -->
+    <script src="admin.js"></script>
+
+</html>
